@@ -561,7 +561,9 @@ body.page-ready .page-fade{ opacity:1; transform:translateY(0); }
   .nav-links{ display:none; }
   .container{ padding:0 20px; }
   .grid-3, .grid-2{ grid-template-columns:minmax(0,1fr); }
-  .stat-strip{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stat-strip{ grid-template-columns:minmax(0,1fr); margin-top:40px; }
+  .stat{ border-right:none; border-bottom:1px solid var(--border); padding:16px 0; }
+  .stat:last-child{ border-bottom:none; }
   section{ padding:76px 0; }
   .social-grid{ grid-template-columns:minmax(0,1fr); }
 }

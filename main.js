@@ -52,49 +52,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   revealEls.forEach(el => io.observe(el));
 
-  // auto-load real project covers (video first, then image) if present in
-  // assets/projects — falls back silently to the SVG placeholder in the markup.
-  // Elements are attached to the DOM (hidden) before loading, since some
-  // browsers won't fully fetch/play a detached <video>.
-  document.querySelectorAll('[data-cover]').forEach(el => {
-    const name = el.getAttribute('data-cover');
-    const imgExts = ['jpg', 'jpeg', 'png', 'webp'];
-
-    const reveal = (mediaEl) => {
-      const svg = el.querySelector('svg');
-      if (svg) svg.remove();
-      mediaEl.style.opacity = '1';
-      if (mediaEl.tagName === 'VIDEO') mediaEl.play().catch(() => {});
-    };
-
-    function tryImage(i){
-      if (i >= imgExts.length) return; // nothing found — SVG placeholder stays
-      const img = new Image();
-      img.className = 'card-media-real';
-      img.alt = name.replace(/-/g, ' ');
-      img.style.opacity = '0';
-      img.style.transition = 'opacity .3s ease';
-      img.onload = () => reveal(img);
-      img.onerror = () => { img.remove(); tryImage(i + 1); };
-      el.insertBefore(img, el.firstChild);
-      img.src = `assets/projects/${name}-cover.${imgExts[i]}`;
-    }
-
-    const video = document.createElement('video');
-    video.muted = true;
-    video.loop = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.preload = 'auto';
-    video.className = 'card-media-real';
-    video.style.opacity = '0';
-    video.style.transition = 'opacity .3s ease';
-    video.addEventListener('loadeddata', () => reveal(video), { once: true });
-    video.addEventListener('error', () => { video.remove(); tryImage(0); }, { once: true });
-    el.insertBefore(video, el.firstChild);
-    video.src = `assets/projects/${name}-cover.mp4`;
-  });
-
+  // safety net: force-reveal anything still hidden after 1.5s
+  // (guards against edge cases where an element never registers as
+  // intersecting, which would otherwise leave it permanently invisible)
+  setTimeout(() => {
+    revealEls.forEach(el => el.classList.add('in'));
+  }, 1500);
 
   // current year in footer
   document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
