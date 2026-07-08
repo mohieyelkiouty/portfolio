@@ -59,6 +59,25 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach(el => el.classList.add('in'));
   }, 1500);
 
+  // lazy-load project videos: only fetch/play the ones near the viewport,
+  // instead of loading all of them at once on page load
+  const lazyVideos = document.querySelectorAll('video.card-media-real');
+  const vio = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const v = entry.target;
+      if (entry.isIntersecting) {
+        if (v.preload !== 'auto') {
+          v.preload = 'auto';
+          v.load();
+        }
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { rootMargin: '200px 0px' });
+  lazyVideos.forEach(v => vio.observe(v));
+
   // current year in footer
   document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
 });
