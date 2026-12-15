@@ -65,6 +65,45 @@
     <div class="container">
       <div class="grid-2 reveal-stagger">
 
+        <!-- Plate Swap -->
+        <article class="card">
+          <div class="card-media" data-cover="plate-swap">
+            <video class="card-media-real" muted loop playsinline preload="none" onerror="this.remove()"><source src="assets/projects/plate-swap-cover.mp4" type="video/mp4"></video>
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="250" fill="#111826"/>
+              <g stroke="var(--accent)" stroke-width="1" opacity=".5" fill="none">
+                <path d="M70,170 Q80,120 130,110 L270,110 Q320,120 330,170 Z"/>
+                <circle cx="120" cy="172" r="16"/><circle cx="280" cy="172" r="16"/>
+              </g>
+              <g stroke="var(--scan)" stroke-width="1.2" opacity=".75" fill="none">
+                <rect x="165" y="140" width="70" height="26" rx="3"/>
+              </g>
+              <rect x="165" y="140" width="70" height="26" rx="3" fill="var(--scan)" opacity=".16"/>
+              <text x="200" y="228" text-anchor="middle" fill="var(--ink-faint)" font-family="JetBrains Mono" font-size="11">PLATE SWAP · BROWSER ONNX</text>
+            </svg>
+            <div class="card-frame"></div>
+            <div class="card-conf">detect: plate · 0.995</div>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">On-Device AI · Live Demo</span>
+            <h3>Plate Swap — Blur or Brand License Plates</h3>
+            <p>Finds the license plate in a car photo and either blurs it or covers it with a clean branded plate, entirely in the browser, so photos never leave the device. A YOLO11-Large detector runs through ONNX Runtime Web (WebGPU with WASM fallback). After removing duplicate images that had inflated the original scores, I re-measured it on a clean held-out set.</p>
+            <div class="card-metrics">
+              <div><b>99.5%</b>mAP@50 · Held-Out</div>
+              <div><b>~0.9s</b>Per Photo (WebGPU)</div>
+              <div><b>On-device</b>Private</div>
+            </div>
+            <div class="stack-pills">
+              <span class="pill">YOLO11-Large</span><span class="pill">ONNX Runtime Web</span><span class="pill">WebGPU</span><span class="pill">Canvas</span><span class="pill">Cloudflare Workers</span>
+            </div>
+            <div class="card-links">
+              <a href="https://plate-swap.mohiey-vision.workers.dev/" target="_blank" rel="noopener">Live Demo ↗</a>
+              <a href="https://github.com/mohieyelkiouty/Plate-Swap" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://huggingface.co/MohieyElkiouty/plate-detector" target="_blank" rel="noopener">Model ↗</a>
+            </div>
+          </div>
+        </article>
+
         <!-- Jewelry Virtual Try-On -->
         <article class="card">
           <div class="card-media" data-cover="jewelry-try-on">
